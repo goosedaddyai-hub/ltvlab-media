@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{word-break:keep-all;font-family:"Noto Sans CJK KR",sans-serif;background:#F4F1EA;color:#1B1F2A;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55}
+#b1{width:700px;height:700px;background:#FFD9C7;left:-200px;top:-100px}
+#b2{width:640px;height:640px;background:#D7ECFF;right:-220px;bottom:200px}
+section{position:absolute;left:0;top:0;width:1080px;height:1920px;padding:260px 170px 440px 70px;opacity:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+section>*{max-width:100%}
+.ans,.vs,.boom,.card,.cta,.prog{width:100%}
+[data-a]{opacity:0;will-change:transform}
+/* common */
+.chip{display:inline-block;background:#E5484D;color:#fff;font-weight:900;font-size:48px;padding:12px 32px;border-radius:999px}
+.chipd{background:#1B1F2A}
+.h{font-size:122px;font-weight:900;line-height:1.14;letter-spacing:-4px;margin-top:34px}
+.h em{font-style:normal;color:#E5484D}
+.s{font-size:54px;color:#5B6070;margin-top:26px;font-weight:700;letter-spacing:-1px;line-height:1.35}
+.prog{display:flex;gap:12px;margin-bottom:34px}
+.prog i{flex:1;height:14px;border-radius:7px;background:#DCD6C8}
+.prog i.on{background:#1B1F2A}
+.qn{font-size:56px;font-weight:900;color:#E5484D}
+.qt{font-size:100px;font-weight:900;letter-spacing:-3.5px;line-height:1.16;margin-top:10px}
+.qs{font-size:46px;color:#6A6F7E;margin-top:18px;font-weight:500}
+.ans{margin-top:56px;display:flex;flex-direction:column;gap:24px}
+.row{display:flex;align-items:center;gap:26px;background:#fff;border-radius:34px;padding:34px 34px;border:5px solid transparent}
+.yn{flex:none;min-width:170px;text-align:center;font-weight:900;font-size:52px;padding:10px 18px;border-radius:18px;background:#EEEAE0}
+.row b{font-size:60px;font-weight:900;letter-spacing:-2px}
+.row small{display:block;font-size:36px;color:#6A6F7E;font-weight:500;margin-top:2px}
+.ok{border-color:#2F9E6E;background:#E6F6EE}.ok b{color:#1E7A52}.ok .yn{background:#2F9E6E;color:#fff}
+.bad{border-color:#E5484D;background:#FFE8E8}.bad b{color:#C62F35}.bad .yn{background:#E5484D;color:#fff}
+.go{border-color:#1B1F2A}.go .yn{background:#1B1F2A;color:#fff}
+.arrowdown{font-size:90px;text-align:center;margin-top:26px;color:#1B1F2A}
+/* result */
+.boom{margin-top:60px;background:#E5484D;color:#fff;border-radius:44px;padding:60px 40px;text-align:center}
+.boom .e{font-size:180px;line-height:1}
+.boom b{display:block;font-size:96px;font-weight:900;letter-spacing:-3px;margin-top:20px;line-height:1.15}
+.boom span{display:block;font-size:48px;margin-top:20px;opacity:.95;font-weight:500}
+/* example */
+.vs{display:flex;flex-direction:column;gap:30px;margin-top:50px}
+.p{border-radius:34px;padding:34px 36px;background:#fff;display:flex;gap:28px;align-items:center}
+.p .f{font-size:120px;line-height:1}
+.p h3{font-size:62px;font-weight:900;letter-spacing:-2px}
+.p ul li{list-style:none;font-size:46px;line-height:1.5}
+.p .r{display:inline-block;margin-top:16px;font-weight:900;font-size:48px;padding:8px 22px;border-radius:16px;color:#fff}
+.pg{border:6px solid #2F9E6E}.pg .r{background:#2F9E6E}
+.pb{border:6px solid #E5484D}.pb .r{background:#E5484D}
+/* bonus */
+.card{background:#fff;border-radius:34px;padding:38px 40px;margin-top:34px}
+.card .ic{font-size:80px}
+.card b{display:block;font-size:62px;font-weight:900;letter-spacing:-2px;margin-top:10px}
+.card p{font-size:48px;color:#5B6070;margin-top:12px;line-height:1.4}
+.y{background:#FFF6DB;border:6px solid #E8B92E}
+.hl{background:#1B1F2A;color:#FFD54A;padding:2px 16px;border-radius:12px;font-weight:900}
+.big{font-weight:900;color:#1B1F2A}
+.cta{margin-top:60px;background:#1B1F2A;color:#fff;border-radius:40px;padding:50px 44px}
+.cta b{font-size:78px;font-weight:900;letter-spacing:-2.5px;line-height:1.2;display:block}
+.cta b em{font-style:normal;color:#FFD54A}
+.cta span{display:block;font-size:44px;color:#C9CCD6;margin-top:18px}
+.src{font-size:32px;color:#8A8E9A;margin-top:40px;line-height:1.4}
+</style></head><body>
+<div class="blob" id="b1"></div><div class="blob" id="b2"></div>
+
+<!-- 0 HOOK -->
+<section data-start="0" data-dur="4.2">
+  <span class="chip" data-a="pop" data-t="0.1">🚨 2027.1.1부터</span>
+  <div class="h" data-a="up" data-t="0.4">내 집은<br>세 주고</div>
+  <div class="h" data-a="up" data-t="1.0"><em>나는 전세</em><br>산다면?</div>
+  <div class="s" data-a="up" data-t="1.9">👉 내 전세대출,<br>막힐 수도 있음</div>
+</section>
+
+<!-- 1 INTRO -->
+<section data-start="4.2" data-dur="2.6">
+  <span class="chip chipd" data-a="pop" data-t="0.1">3초 자가진단</span>
+  <div class="h" data-a="up" data-t="0.35">질문 4개만<br><em>YES / NO</em><br>따라와 👇</div>
+</section>
+
+<!-- 2 Q1 -->
+<section data-start="6.8" data-dur="6.4">
+  <div class="prog" data-a="fade" data-t="0"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="qn" data-a="up" data-t="0.1">Q1</div>
+  <div class="qt" data-a="up" data-t="0.25">집이 몇 채야?</div>
+  <div class="qs" data-a="up" data-t="0.6">부부 합쳐서 · 빌라·오피스텔 포함</div>
+  <div class="ans">
+    <div class="row ok" data-a="up" data-t="1.5" data-sfx="ok"><span class="yn">0채</span><div><b>✅ 무주택 OK</b></div></div>
+    <div class="row bad" data-a="up" data-t="2.4" data-sfx="bad"><span class="yn">2채↑</span><div><b>🚫 원래 막힘</b><small>다주택자는 이미 제한</small></div></div>
+    <div class="row go" data-a="up" data-t="3.4" data-pulse="4.0" data-sfx="go"><span class="yn">1채</span><div><b>⬇ 다음 질문</b></div></div>
+  </div>
+</section>
+
+<!-- 3 Q2 -->
+<section data-start="13.2" data-dur="5.4">
+  <div class="prog" data-a="fade" data-t="0"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="qn" data-a="up" data-t="0.1">Q2</div>
+  <div class="qt" data-a="up" data-t="0.25">그 1채가<br>수도권·규제지역<br>아파트야?</div>
+  <div class="ans">
+    <div class="row ok" data-a="up" data-t="1.5" data-sfx="ok"><span class="yn">NO</span><div><b>✅ 해당 없음</b><small>빌라·지방 아파트는 이번 규제 X</small></div></div>
+    <div class="row go" data-a="up" data-t="2.6" data-pulse="3.2" data-sfx="go"><span class="yn">YES</span><div><b>⬇ 다음 질문</b></div></div>
+  </div>
+</section>
+
+<!-- 4 Q3 -->
+<section data-start="18.6" data-dur="5.2">
+  <div class="prog" data-a="fade" data-t="0"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="qn" data-a="up" data-t="0.1">Q3</div>
+  <div class="qt" data-a="up" data-t="0.25">그 집에<br>세입자 살아?</div>
+  <div class="qs" data-a="up" data-t="0.6">부모·자녀한테 준 건 빼고</div>
+  <div class="ans">
+    <div class="row ok" data-a="up" data-t="1.5" data-sfx="ok"><span class="yn">NO</span><div><b>✅ 해당 없음</b></div></div>
+    <div class="row go" data-a="up" data-t="2.5" data-pulse="3.1" data-sfx="go"><span class="yn">YES</span><div><b>⬇ 다음 질문</b></div></div>
+  </div>
+</section>
+
+<!-- 5 Q4 -->
+<section data-start="23.8" data-dur="5.4">
+  <div class="prog" data-a="fade" data-t="0"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <div class="qn" data-a="up" data-t="0.1">Q4 · 마지막</div>
+  <div class="qt" data-a="up" data-t="0.25">나나 배우자가<br>그 집에<br>산 적 있어?</div>
+  <div class="qs" data-a="up" data-t="0.6">단 한 번이라도</div>
+  <div class="ans">
+    <div class="row ok" data-a="up" data-t="1.6" data-sfx="ok"><span class="yn">YES</span><div><b>✅ 해당 없음</b></div></div>
+    <div class="row bad" data-a="up" data-t="2.7" data-pulse="3.3" data-sfx="go"><span class="yn">NO</span><div><b>⬇ 그럼…</b><small>한 번도 안 살았다면</small></div></div>
+  </div>
+</section>
+
+<!-- 6 RESULT -->
+<section data-start="29.2" data-dur="4.6">
+  <span class="chip" data-a="pop" data-t="0.05">결과</span>
+  <div class="boom" data-a="stamp" data-t="0.3" data-sfx="bad">
+    <div class="e">🚫</div>
+    <b>전세대출<br>신규 ✕ · 연장 ✕</b>
+    <span>보증이 막혀서<br>은행 한도 사실상 0원</span>
+  </div>
+</section>
+
+<!-- 7 EXAMPLE -->
+<section data-start="33.8" data-dur="5.6">
+  <span class="chip chipd" data-a="pop" data-t="0.05">👀 예시로 보면</span>
+  <div class="vs">
+    <div class="p pg" data-a="up" data-t="0.4"><div class="f">🙂</div><div><h3>A씨</h3><ul><li>송파 아파트 1채</li><li><span class="big">2년 살다가</span> 세 줌</li></ul><span class="r" data-a="pop" data-t="1.6" data-sfx="ok">✅ 전세대출 OK</span></div></div>
+    <div class="p pb" data-a="up" data-t="2.3"><div class="f">😵</div><div><h3>B씨</h3><ul><li>송파 아파트 1채</li><li><span class="big">사자마자</span> 세 줌</li></ul><span class="r" data-a="pop" data-t="3.5" data-sfx="bad">🚫 전세대출 막힘</span></div></div>
+  </div>
+</section>
+
+<!-- 8 BONUS -->
+<section data-start="39.4" data-dur="5.0">
+  <span class="chip chipd" data-a="pop" data-t="0.05">📌 이것도 알아둬</span>
+  <div class="card y" data-a="up" data-t="0.4"><div class="ic">🔑</div><b>세입자 내보낼 퇴거자금은?</b><p>이번엔 안 바뀜<br>6·27 대책대로 <span class="hl">최대 1억</span></p></div>
+  <div class="card" data-a="up" data-t="1.8"><div class="ic">📉</div><b>1주택자 전세보증 ↓</b><p>수도권·규제지역<br>80% → <span class="big">70%</span></p></div>
+</section>
+
+<!-- 9 OUTRO -->
+<section data-start="44.4" data-dur="4.6">
+  <div class="h" data-a="up" data-t="0.1">내 상황<br><em>헷갈리면?</em></div>
+  <div class="cta" data-a="pop" data-t="0.8"><b id="ctab"></b><span id="ctas"></span></div>
+  <div class="src" data-a="fade" data-t="1.4">출처: 금융위원회 금융 종합대책(2026.8.13)<br>· 6·27 가계부채 대책<br>실제 적용은 은행·보증기관 확인</div>
+</section>
+
+<script>
+const secs=[...document.querySelectorAll('section')];
+const clamp=(x)=>Math.max(0,Math.min(1,x));
+const eo=(x)=>1-Math.pow(1-x,3);
+const back=(x)=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+window.TOTAL=49.0;
+window.setT=function(T){
+  document.getElementById('b1').style.transform=`translate(${Math.sin(T*.4)*60}px,${Math.cos(T*.3)*50}px)`;
+  document.getElementById('b2').style.transform=`translate(${Math.cos(T*.35)*60}px,${Math.sin(T*.45)*50}px)`;
+  secs.forEach(s=>{
+    const st=+s.dataset.start,d=+s.dataset.dur,t=T-st;
+    let o=0;
+    if(t>=-0.0001&&t<d){o=Math.min(clamp(t/0.22), clamp((d-t)/0.22));if(st===0)o=Math.min(1,clamp((d-t)/0.22));}
+    s.style.opacity=o;
+    s.style.transform=`translateY(${(1-clamp(t/0.3))*30}px)`;
+    s.querySelectorAll('[data-a]').forEach(e=>{
+      const p=clamp((t-+e.dataset.t)/0.42),a=e.dataset.a;
+      let tf='';
+      if(a==='up'){e.style.opacity=eo(p);tf=`translateY(${(1-eo(p))*60}px)`;}
+      else if(a==='fade'){e.style.opacity=p;}
+      else if(a==='pop'){e.style.opacity=clamp(p*2.5);tf=`scale(${0.5+0.5*back(p)})`;}
+      else if(a==='stamp'){e.style.opacity=clamp(p*3);tf=`scale(${1.6-0.6*eo(p)}) rotate(${(1-eo(p))*-6}deg)`;}
+      if(e.dataset.pulse){const q=t-+e.dataset.pulse;if(q>0){const k=1+0.035*Math.sin(q*9)*Math.exp(-q*0.6);tf+=` scale(${k})`;e.style.boxShadow=`0 0 0 ${8+6*Math.sin(q*9)}px rgba(27,31,42,.15)`;}else e.style.boxShadow='none';}
+      e.style.transform=tf;
+    });
+  });
+};
+window.sfx=function(){const out=[];secs.forEach(s=>s.querySelectorAll('[data-sfx]').forEach(e=>out.push([+s.dataset.start+ +e.dataset.t,e.dataset.sfx])));secs.forEach((s,i)=>{if(i>0)out.push([+s.dataset.start,'swoosh'])});return out;};
+const V=(location.hash||'#ig').slice(1);
+const C={ig:["팔로우하고<br>댓글에 <em>'한도'</em> 👇","우리 동네 아파트별 최대 한도랑<br>부족한 금액까지 DM으로 보내줌"],
+yt:["채널 이름 누르고<br><em>프로필 링크</em> 👆","우리 집 최대 대출 한도<br>1분 만에 확인 가능"]};
+document.getElementById('ctab').innerHTML=C[V][0];document.getElementById('ctas').innerHTML=C[V][1];
+setT(0);
+</script>
+</body></html>
